@@ -6,9 +6,4 @@
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a"
-
-  "host_permissions": [
-  "https://webapp.syklo.io/*",
-  "https://basthiancasparod-cmyk.github.io/*"
-]
 }
