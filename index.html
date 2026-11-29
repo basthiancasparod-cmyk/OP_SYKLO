@@ -54,6 +54,12 @@
         .panel-content { flex-grow: 1; overflow: hidden; }
         .panel-content iframe { width: 100%; height: 100%; border: none; }
         #tab-panel-global iframe { width: 100%; height: calc(100vh - 122px); border: none; }
+        /* Transacciones ya no se incrusta: webapp.syklo.io envía X-Frame-Options: DENY.
+           Se abre en su propia pestaña, donde la extensión trabaja directamente. */
+        .global-open { max-width: 560px; margin: 60px auto; text-align: center; padding: 32px 24px; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: var(--shadow); }
+        .global-open p { color: var(--text-secondary); font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+        .global-open .global-hint { font-size: 13px; margin-bottom: 0; margin-top: 20px; }
+        .open-syklo-btn { display: inline-block; background-color: var(--accent-primary); color: white; text-decoration: none; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: var(--radius); }
         .empty-state { display: none; text-align: center; padding: 40px; color: var(--text-secondary); }
         .empty-state.visible { display: block; }
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 3000; }
@@ -70,7 +76,7 @@
         <main id="content-container">
             <div id="tab-panel-ves" class="tab-panel active"><div class="panel-grid" id="ves-grid"></div><div class="empty-state" id="ves-empty-state"><p>No hay paneles de VES.</p></div></div>
             <div id="tab-panel-cripto" class="tab-panel"><div class="panel-grid" id="cripto-grid"></div><div class="empty-state" id="cripto-empty-state"><p>No hay paneles de CRIPTO/USD.</p></div></div>
-            <div id="tab-panel-global" class="tab-panel"><iframe src="https://webapp.syklo.io/transactions"></iframe></div>
+            <div id="tab-panel-global" class="tab-panel"><div class="global-open"><p>Las transacciones de Syklo ya no se pueden mostrar incrustadas: Syklo bloquea el embebido en otras páginas.</p><a class="open-syklo-btn" href="https://webapp.syklo.io/transactions" target="_blank" rel="noopener">Abrir Syklo en una pestaña nueva ↗</a><p class="global-hint">Mantén esa pestaña abierta y con la sesión iniciada: el bot cambia los precios desde ahí. El monitoreo (VES y CRIPTO) sigue funcionando en este panel.</p></div></div>
         </main>
     </div>
     <div class="modal-overlay" id="modal-overlay">
