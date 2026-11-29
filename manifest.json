@@ -1,6 +1,39 @@
 {
+  "manifest_version": 3,
   "name": "Syklo Ops Dashboard",
   "short_name": "Syklo Ops",
+  "version": "1.0",
+  "description": "Syklo Ops: monitor, auto-trader y dashboard",
+
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": [
+    "https://webapp.syklo.io/*",
+    "https://explorer.syklo.io/*",
+    "https://basthiancasparod-cmyk.github.io/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "r1", "enabled": true, "path": "rules.json" }
+    ]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://basthiancasparod-cmyk.github.io/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://webapp.syklo.io/*",
+        "https://explorer.syklo.io/*"
+      ],
+      "js": ["autotrader.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
